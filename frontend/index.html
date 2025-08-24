@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized News Digest</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-newspaper"></i>
+                    News Digest
+                </h1>
+                <div class="header-controls">
+                    <button id="darkModeToggle" class="btn-icon" title="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="settingsBtn" class="btn-icon" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button id="savedBtn" class="btn-icon" title="Saved Articles">
+                        <i class="fas fa-bookmark"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search news topics..." class="search-input">
+                    <button id="searchBtn" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="categories-section">
+                <h2>Categories</h2>
+                <div class="categories-grid">
+                    <button class="category-btn active" data-category="technology">
+                        <i class="fas fa-microchip"></i>
+                        Technology
+                    </button>
+                    <button class="category-btn" data-category="business">
+                        <i class="fas fa-chart-line"></i>
+                        Business
+                    </button>
+                    <button class="category-btn" data-category="sports">
+                        <i class="fas fa-football-ball"></i>
+                        Sports
+                    </button>
+                    <button class="category-btn" data-category="politics">
+                        <i class="fas fa-landmark"></i>
+                        Politics
+                    </button>
+                    <button class="category-btn" data-category="health">
+                        <i class="fas fa-heartbeat"></i>
+                        Health
+                    </button>
+                    <button class="category-btn" data-category="entertainment">
+                        <i class="fas fa-film"></i>
+                        Entertainment
+                    </button>
+                    <button class="category-btn" data-category="science">
+                        <i class="fas fa-atom"></i>
+                        Science
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-indicator">
+                <div class="spinner"></div>
+                <p>Loading news articles...</p>
+            </div>
+
+            <!-- Articles Section -->
+            <section class="articles-section">
+                <div class="section-header">
+                    <h2 id="sectionTitle">Technology News</h2>
+                    <div class="article-count">
+                        <span id="articleCount">0</span> articles
+                    </div>
+                </div>
+                <div id="articlesGrid" class="articles-grid">
+                    <!-- Articles will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="errorText">Something went wrong. Please try again.</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="modal-close" id="closeSettings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>Preferred Categories:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="technology" checked>
+                            <span>Technology</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="business" checked>
+                            <span>Business</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="sports">
+                            <span>Sports</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="politics">
+                            <span>Politics</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="health">
+                            <span>Health</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="entertainment">
+                            <span>Entertainment</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="science">
+                            <span>Science</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label for="frequencySelect">Digest Frequency:</label>
+                    <select id="frequencySelect" class="form-select">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Articles Modal -->
+    <div id="savedModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Saved Articles</h3>
+                <button class="modal-close" id="closeSaved">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="savedArticlesList" class="saved-articles-list">
+                    <!-- Saved articles will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
